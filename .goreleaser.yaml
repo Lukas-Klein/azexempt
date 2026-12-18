@@ -54,13 +54,11 @@ homebrew_casks:
       - azexempt
     dependencies:
       - formula: azure-cli
-    url:
-      verified: github.com/Lukas-Klein/azexempt/releases/download
     hooks:
       post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/azexempt"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/azexempt"]
           end
 
 changelog:
