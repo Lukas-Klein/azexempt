@@ -53,7 +53,7 @@ homebrew_casks:
     binaries:
       - azexempt
     dependencies:
-      - formula: azure-cli
+      - cask: azure-cli
     hooks:
       post:
         install_steps: |
